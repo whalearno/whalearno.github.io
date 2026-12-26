@@ -78,6 +78,10 @@ enableEmoji = false
   DateFormat = "2006-01-02"
   math = false                   # 預設不載入 KaTeX；文章 front matter 設 math: true 才載入
 
+  # 預設分享圖：連結貼到 X、Facebook、LINE 等平台時的預覽圖（1200×630），不會顯示在網頁上
+  # 單篇文章要用自己的分享圖時，在 front matter 設 images: ["檔名.png"]
+  images = ["images/og-default.png"]
+
   # 首頁「最新發表」的內容來源（PaperMod list.html 讀 site.Params.mainSections）
   # notes 與 essays 混合，依 date 由新到舊；lastmod 不影響排序。
   # 新文章只要放進這兩個分類，就會自動出現在首頁，不需手動維護。
