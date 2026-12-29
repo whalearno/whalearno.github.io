@@ -1,13 +1,17 @@
 ---
 title: "What Changes Between 104 and 105? A Guide to Arithmetic Tensors and Joint Constraints"
 date: 2026-12-29T00:00:00+08:00
+lastmod: 2026-12-29
 draft: false
 tags: ["Number Theory", "Tensors", "Riemann Hypothesis", "Arithmetic Tensors"]
-summary: "I asked several language models to help me read the Riemann zeta function in terms of natural density. A question I could test with four cards followed me all the way to a formal proof in Lean."
+summary: "What does ζ(2) count? With the help of several language models, I followed that question from a sheet of graph paper to a four-card experiment and a formal proof in Lean."
+version: "v1.1-en"
 math: false
 ---
 
-I began this project by asking several large language models (LLMs) to help me work through the simplest formulas for the Riemann zeta function, starting from my own picture of natural density.
+I began with my own picture of natural density. I wanted to see whether I could use it to make sense of the Riemann zeta function.
+
+So I asked several large language models (LLMs) to help me work through the simplest formulas, step by step, and put the picture I had in mind into mathematical terms.
 
 I took the positive integers as a whole and assigned them density 1. Of every two consecutive integers, one is a multiple of 2. Of every three, one is a multiple of 3. The multiples of 2 account for half the integers, the multiples of 3 for a third, and so on.
 
@@ -43,7 +47,7 @@ Try one more square on a larger grid. Which positive divisors do 105 and 210 sha
 
 Cover up the last number. Can we still generate the other seven with the same simple rule for multiplication?
 
-That is how I came to care so much about three numbers we passed long ago on the way from 104 to 105. They are **7, 21 and 35**.
+That is why, as we move from 104 to 105, the three numbers I care about most are ones we passed long ago — **7, 21 and 35**.
 
 > To go straight to the papers, start with the [opening collection](https://doi.org/10.5281/zenodo.25590517). Both languages, the collected editions and supporting materials are available in the [Arithmetic Tensors community on Zenodo](https://zenodo.org/communities/arithmetic-tensors/records).
 
@@ -82,7 +86,7 @@ The change is in the row labeled 15 and the column labeled 7. Their product is 1
 
 Suppose you wanted to copy as few rows as possible and reconstruct the whole table at home. Which row would you leave out first?
 
-The third is a copy of the second. Now suppose you can also multiply each row you keep by a number and add or subtract the results. What is the fewest rows you can keep and still reconstruct every row? That number is the **rank** of the matrix.
+The third row is a copy of the second, so we can leave it out. Now suppose we can multiply each row we keep by a number and add the results. How many rows do we need, at a minimum, to reconstruct the whole table? That number is the **rank** of the matrix.
 
 Read from right to left. In the column labeled 77, only the first row has a 1. No multiple of the second row can give us the first. To make the last row, which has a 0 there, we must give the first row a coefficient of 0. The column labeled 11 then forces the coefficient of the second row to be 0 as well. Now we have no way to make the 1 at the far left.
 
@@ -111,7 +115,7 @@ At 105 the circle can grow.
 
 ![With cards 3, 5 and 7, multiplying the left layer by 7 gives 7, 21, 35 and 105. Both layers fit in full once the cutoff reaches 105.](product-layers-en.svg)
 
-For the first time, those three old numbers can share a single rule with 15, with no exceptions.
+For the first time, one rule lets us keep 7, 21 and 35 together with 15, no matter which subset of the circled cards we pick.
 
 This is the picture behind the best rank-one approximation in [A-02](https://doi.org/10.5281/zenodo.25595492). Give each card a coefficient for picking it and another for leaving it. Multiply the four chosen coefficients. Any combination of nonzero choices must itself give a nonzero product. If every entry beyond the cutoff must stay zero, that places a restriction on which choices we can offer together.
 
@@ -143,15 +147,23 @@ That is why I like to practice on the natural numbers. Four cards give me just s
 
 ## Later, I asked the models to help me read Lean
 
-There is something else I love about the Riemann zeta function. When the real part of s exceeds 1, we can write ζ(s) as a sum over the positive integers or as an Euler product over primes. Here were the two perspectives I had been trying to bring together, in a single function.
+The four cards got me thinking. Once I understand several conditions individually, what else do I need to know to tell whether they can all hold together?
 
-While I was thinking about this, in November 2026 Levent Alpöge [announced an argument developed with Claude](https://alpo.ge/remark.pdf) for the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet L-functions. They released the formal proof in Lean. A few days later, Luke Sernau, colleagues at Anthropic and Claude released [a shorter version](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact).
+The same question came up again when I asked the LLMs to help me work through a much longer proof.
 
-Lean is a system that lets a computer check mathematical reasoning step by step. Holding a proof a computer could check left me with a question of my own. How could I read it closely enough to understand why the authors made the choices they did?
+What drew me to that proof was something I love about the Riemann zeta function. When the real part of s exceeds 1, we can write ζ(s) as a sum over the positive integers or as an Euler product over primes. Here, in a single function, were the two perspectives I had been trying to bring together.
+
+On November 20, 2026, Levent Alpöge [announced a proof he had developed with Claude](https://alpo.ge/remark.pdf) of the Riemann hypothesis (RH) and the generalized Riemann hypothesis (GRH) for Dirichlet L-functions. They released the formal proof in Lean, a system that lets a computer check mathematical reasoning step by step.
+
+On November 21, the Lean FRO and the Mathlib Initiative issued a [joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) confirming that the formal statement of the Riemann hypothesis was correct and that the Lean proof established it.
+
+On November 25, Luke Sernau, colleagues at Anthropic and Claude released [a shorter Lean proof](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) of both results.
+
+I wanted to understand why the authors had chosen each step. How could I find my way through the Lean code well enough to see that?
 
 I asked the LLMs to organize the definitions and theorems in the shorter Lean version, trace which results depended on which others, and explain the steps to me in ordinary mathematical notation. When I got stuck, I would ask for an example small enough to work out on paper. Then I would go back to the source to see which conditions we had lost along the way.
 
-One question kept me there for quite a while.
+One question stayed with me for a long time.
 
 **Why would anyone studying the distribution of primes need to know how much volume a family of vectors spans?**
 
@@ -165,7 +177,7 @@ What would be left of that argument if we measured the lengths of one pair of ar
 
 In higher dimensions, a discrepancy in a prime sum has to affect the lengths of many vectors. We need enough independent directions. And the volume lower bound from integrality has to apply to **that very family**. With these conditions in place, the leading height terms in the two estimates can cancel, leaving a useful one-sided bound on the prime error. A further analytic argument is needed to exclude zeros.
 
-That is why I gave [V-4](https://doi.org/10.5281/zenodo.25595790) a paper of its own. With the four cards I had asked which numbers could fit under the same rule. Here I was asking which bounds could hold for the same family of vectors. Each problem needs its own proof. By the time I reached the second one, I knew to pay attention to the word *same*.
+That is why I gave [V-4](https://doi.org/10.5281/zenodo.25595790) a paper of its own. With the four cards, I had asked which numbers I could keep under the *same rule*. Here I was asking which bounds I could apply to the *same family of vectors*.
 
 The A papers present my work on finite cutoffs. The V papers are my guide to the original authors’ argument, organized around joint constraints and the results each step relies on.
 
@@ -199,7 +211,9 @@ I recommend bookmarking the [Zenodo Community for Tensor Representations of Arit
 | — | [中](https://doi.org/10.5281/zenodo.25590381) | [Opening Collected Edition](https://doi.org/10.5281/zenodo.25590517) (A-00, A-01) |
 | — | [中](https://doi.org/10.5281/zenodo.25595996) | [Phase 2 Collected Edition](https://doi.org/10.5281/zenodo.25596121) (F-00, A-02, V-0, V-4) |
 
-For the argument alone, open the PDF. To check the details, try the ZIP file for V-7. It includes a page-matched bilingual edition, figures, finite checks with expected results and an index of the cited Lean source lines. V-7 is a working paper that has not been peer reviewed. It lists the inputs its deductions depend on. The finite checks can catch mistakes but do not constitute a full replay of the formal proof.
+V-7 follows the argument for the generalized Riemann hypothesis for Dirichlet L-functions. Taking the modulus to be 1 gives the Riemann hypothesis. V-7 is a working paper that has not been peer reviewed. Pages 27–29 list the results on which the argument relies.
+
+For the exposition, open the PDF. To follow the calculations or look up a step in Lean, download the ZIP file. It includes a page-matched bilingual edition, figures, finite checks with expected results and an index of the cited Lean source lines. The finite checks help catch errors in specific calculations. Replaying the full formal proof requires a separate verification.
 
 I also recommend Zenodo Communities to anyone writing a series of related papers. A newcomer needs a place to find the preceding and following papers. A reader asking where a particular equation comes from needs a version, a page and sometimes a line number. Bookmark the community for the first purpose and cite the version DOI for the second.
 
@@ -215,6 +229,6 @@ I chose the research questions, the tensor perspective and the structure of thes
 
 ## Try changing one card
 
-Replace 11 with 17. Keep the change from 104 to 105. Put 3 and 17 on the left and 5 and 7 on the right. Does the rank still stay the same?
+Replace 11 with 17. Put 3 and 17 on the left and 5 and 7 on the right. When you raise the cutoff from 104 to 105, does the rank stay the same this time?
 
 If you try it, I would love to see your table.
